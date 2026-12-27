@@ -1,212 +1,627 @@
-<script>
-(() => {
-  const aulas = [
-    {
-      titulo: "Cumprimentos e apresentações",
-      id: "HoDB0iAjc4c"
-    },
-    {
-      titulo: "Como pedir café na Espanha",
-      id: "1SEUMaeMJTA"
-    },
-    {
-      titulo: "Compras no supermercado",
-      id: "xGXoHiEJOVA"
-    },
-    {
-      titulo: "Cortes de carne na Espanha",
-      id: "dGP-dvQq7Ac"
-    },
-    {
-      titulo: "Como pegar um táxi",
-      id: "43qCSiNaAb8"
-    },
-    {
-      titulo: "Como pedir informações",
-      id: "xdncjDvgcao"
-    },
-    {
-      titulo: "Como fazer pedidos no restaurante",
-      id: "GKykw4Yw9Cs"
-    },
-    {
-      titulo: "Como conversar na farmácia",
-      id: "5FnahXz8d9Y"
-    },
-    {
-      titulo: "Como alugar um apartamento",
-      id: "HFThxI734xI"
-    },
-    {
-      titulo: "Como abrir uma conta bancária",
-      id: "B4ntce9gRIo"
-    },
-    {
-      titulo: "Conversação do cotidiano",
-      id: "fp_PExM4uY4"
-    },
-    {
-      titulo: "Espanhol de sobrevivência",
-      id: "7efQGa5gF3A"
-    }
-  ];
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espanhol para a Espanha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
 
-  const style = document.createElement("style");
+  --bg:#080A0D;
+  --bg-glow:#0E1318;
+  --surface:#10141A;
+  --surface-2:#151A21;
+  --surface-3:#1B222B;
+  --line:rgba(255,255,255,.07);
+  --line-strong:rgba(255,255,255,.13);
 
-  style.textContent = `
-    .video-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 18px;
-      margin: 18px 0;
-    }
+  --text:#E9EEF4;
+  --text-dim:#B4BFCC;
+  --muted:#7D8898;
+  --faint:#56606E;
 
-    .video-label {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
+  --accent:#4ADE9B;
+  --accent-deep:#0F3B2C;
+  --accent-soft:rgba(74,222,155,.12);
+  --blue:#8AB4FF;
+  --blue-soft:rgba(138,180,255,.12);
+  --amber:#F2C97E;
 
-    .video-title {
-      font-size: 17px;
-      font-weight: 600;
-      margin: 8px 0;
-    }
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:20px;
 
-    .video-description {
-      font-size: 14px;
-      color: var(--text-dim);
-      margin-bottom: 16px;
-    }
+  --ff:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ff-serif:"Instrument Serif",Georgia,serif;
+}
 
-    .video-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
 
-    .video-button:hover {
-      background: var(--accent);
-      color: #080A0D;
-    }
+body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv11","ss01";
+}
 
-    .video-library a {
-      display: block;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      font-size: 14px;
-      color: var(--text-dim);
-    }
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 420px at 18% -8%, rgba(74,222,155,.07), transparent 70%),
+    radial-gradient(800px 400px at 92% 4%, rgba(138,180,255,.055), transparent 72%);
+  z-index:0;
+}
 
-    .video-library a:hover {
-      color: var(--accent);
-    }
-  `;
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:760px;
+  margin:0 auto;
+  padding:44px 20px 72px;
+}
 
-  document.head.appendChild(style);
+/* ---------- typography ---------- */
+.eyebrow{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow.blue{color:var(--blue);}
+.eyebrow.dim{color:var(--faint);}
 
-  function atualizarAula() {
-    const detalhe = document.getElementById("detail");
-    const semana = Number(document.getElementById("week").value);
-    const aula = aulas[semana];
+h1{
+  font-family:var(--ff-serif);
+  font-weight:400;
+  font-size:clamp(34px,7vw,46px);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:14px 0 0;
+}
+h1 em{font-style:italic;color:var(--accent);}
 
-    if (!detalhe || !aula) return;
-    if (detalhe.querySelector(".video-card")) return;
+.lead{
+  color:var(--text-dim);
+  font-size:16px;
+  max-width:46ch;
+  margin:14px 0 0;
+}
+.lead b{color:var(--text);font-weight:500;}
 
-    const passos = detalhe.querySelector(".steps");
-    if (!passos) return;
+h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0;}
+h3{font-size:14px;font-weight:600;letter-spacing:.02em;margin:0;}
 
-    detalhe.querySelectorAll("a").forEach(link => {
-      if (link.href.includes("videoele.com")) {
-        link.closest("li").innerHTML = `
-          <b>5 min</b> · Assista à aula da semana
-          e identifique duas expressões novas.
-        `;
-      }
-    });
+.hr{
+  height:1px;
+  border:0;
+  margin:38px 0;
+  background:linear-gradient(90deg,var(--line-strong),transparent);
+}
 
-    const card = document.createElement("div");
-    card.className = "video-card";
+/* ---------- cards ---------- */
+.card{
+  position:relative;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 18px 40px -28px rgba(0,0,0,.9);
+}
+.card + .card{margin-top:14px;}
 
-    card.innerHTML = `
-      <div class="video-label">
-        Semana ${String(semana + 1).padStart(2, "0")}
-        · Aula em vídeo
+/* ---------- overview ---------- */
+.overview{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:26px;
+  align-items:center;
+}
+
+.ring{position:relative;width:104px;height:104px;flex:none;}
+.ring svg{transform:rotate(-90deg);display:block;}
+.ring .track{stroke:rgba(255,255,255,.07);}
+.ring .bar{
+  stroke:var(--accent);
+  stroke-linecap:round;
+  transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1);
+  filter:drop-shadow(0 0 6px rgba(74,222,155,.35));
+}
+.ring .label{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-content:center;
+  text-align:center;
+}
+.ring .num{
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.ring .den{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.04em;}
+
+.ov-body{min-width:0;}
+.ov-title{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.ov-msg{color:var(--text-dim);font-size:14px;margin:8px 0 14px;}
+.ov-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  overflow:hidden;
+}
+.stat{background:var(--surface);padding:11px 13px;}
+.stat .k{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--faint);
+  font-weight:600;
+}
+.stat .v{
+  font-size:16px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  margin-top:3px;
+  letter-spacing:-.01em;
+}
+.stat .v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:1px;}
+
+/* ---------- week rail ---------- */
+.rail-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:30px 0 12px;
+}
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+.day{
+  appearance:none;
+  font:inherit;
+  text-align:center;
+  cursor:pointer;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  color:var(--muted);
+  padding:11px 2px 10px;
+  transition:border-color .18s,background .18s,color .18s,transform .18s;
+}
+.day:hover{border-color:var(--line-strong);color:var(--text-dim);transform:translateY(-1px);}
+.day .d{font-size:13px;font-weight:600;letter-spacing:.01em;}
+.day .mark{
+  display:block;
+  margin:7px auto 0;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(255,255,255,.14);
+  transition:background .18s,box-shadow .18s;
+}
+.day.rest .mark{background:transparent;border:1px solid rgba(255,255,255,.16);}
+.day.done{color:var(--text);border-color:rgba(74,222,155,.3);background:linear-gradient(180deg,rgba(74,222,155,.1),rgba(74,222,155,.03));}
+.day.done .mark{background:var(--accent);box-shadow:0 0 0 3px rgba(74,222,155,.14);}
+.day.sel{
+  color:var(--text);
+  border-color:var(--blue);
+  background:linear-gradient(180deg,rgba(138,180,255,.14),rgba(138,180,255,.04));
+}
+.day.today .d::after{
+  content:"";
+  display:block;
+  width:14px;
+  height:2px;
+  border-radius:2px;
+  background:var(--blue);
+  margin:4px auto -2px;
+}
+.day:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* ---------- detail ---------- */
+.detail{margin-top:14px;}
+.detail-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.tag{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-radius:999px;
+  padding:6px 11px;
+  white-space:nowrap;
+  border:1px solid var(--line-strong);
+  color:var(--text-dim);
+  background:var(--surface-3);
+}
+.tag.time{color:var(--blue);border-color:rgba(138,180,255,.28);background:var(--blue-soft);}
+.tag.rest{color:var(--amber);border-color:rgba(242,201,126,.25);background:rgba(242,201,126,.1);}
+
+.focus{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:9px;
+}
+.focus::before{
+  content:"";
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+}
+
+.steps{
+  list-style:none;
+  counter-reset:s;
+  padding:0;
+  margin:20px 0 0;
+  display:grid;
+  gap:1px;
+  background:var(--line);
+  border-radius:var(--r-md);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.steps li{
+  counter-increment:s;
+  background:var(--surface);
+  padding:13px 15px 13px 46px;
+  position:relative;
+  font-size:14.5px;
+  color:var(--text-dim);
+}
+.steps li::before{
+  content:counter(s);
+  position:absolute;
+  left:14px;
+  top:13px;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:var(--surface-3);
+  border:1px solid var(--line-strong);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  display:grid;
+  place-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.steps.rest li{padding-left:15px;color:var(--muted);}
+.steps.rest li::before{display:none;}
+
+.action{
+  margin-top:18px;
+  width:100%;
+  font:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:var(--r-md);
+  padding:13px;
+  border:1px solid transparent;
+  background:var(--accent);
+  color:#062015;
+  transition:filter .18s,background .18s,color .18s,border-color .18s;
+}
+.action:hover{filter:brightness(1.07);}
+.action.undo{
+  background:var(--surface-3);
+  color:var(--text-dim);
+  border-color:var(--line-strong);
+}
+.action:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+.ghost{
+  appearance:none;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 13px;
+  transition:color .18s,border-color .18s,background .18s;
+}
+.ghost:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-3);}
+.ghost:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* ---------- rules ---------- */
+.rules{display:grid;gap:12px;margin-top:18px;}
+.rule{display:flex;gap:13px;align-items:flex-start;}
+.rule .ic{
+  flex:none;
+  width:26px;height:26px;
+  border-radius:8px;
+  display:grid;place-content:center;
+  background:var(--accent-soft);
+  border:1px solid rgba(74,222,155,.22);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:700;
+}
+.rule p{margin:0;font-size:14.5px;color:var(--muted);}
+.rule b{color:var(--text);font-weight:600;display:block;font-size:14.5px;margin-bottom:1px;}
+
+/* ---------- prompt ---------- */
+.prompt{
+  margin-top:16px;
+  background:#0A0E13;
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:16px;
+  font-size:13.5px;
+  line-height:1.62;
+  color:#C9D6E4;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+}
+.prompt-foot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;}
+.hint{font-size:12.5px;color:var(--faint);}
+
+/* ---------- experiment ---------- */
+.exp-bar{
+  height:6px;
+  border-radius:99px;
+  background:rgba(255,255,255,.07);
+  overflow:hidden;
+  margin:14px 0 9px;
+}
+.exp-fill{
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--accent));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+.exp-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);}
+
+footer{
+  margin-top:40px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--faint);
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:560px){
+  .wrap{padding:34px 15px 60px;}
+  .card{padding:18px;}
+  .overview{grid-template-columns:1fr;gap:20px;}
+  .ring{margin:0 auto;}
+  .ov-title{justify-content:center;text-align:center;}
+  .ov-msg{text-align:center;}
+  .days{gap:5px;}
+  .day{padding:10px 1px 9px;}
+  .day .d{font-size:11.5px;}
+  .detail-top{flex-direction:column;align-items:flex-start;gap:10px;}
+  .steps li{padding-left:42px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;}
+}
+select,button.ghost{font:inherit;font-size:14px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);padding:8px 11px;border-radius:10px;cursor:pointer;max-width:100%}
+select{color:var(--accent);font-weight:600}
+a,summary{color:var(--blue);cursor:pointer}a{text-underline-offset:3px}
+:root{--faint:#99a7ba;--muted:#a2afbf}
+details{margin-top:15px}summary{font-size:14px}
+.pair{margin:15px 0;border-left:2px solid var(--accent);padding-left:14px}
+.pair p{margin:3px 0 10px;font-size:18px}
+.pair small{display:block;color:var(--muted)}
+.pair button{float:right;margin-left:6px}
+progress{width:100%;accent-color:var(--accent);height:8px}
+@media(max-width:590px){.rail-head .hint{display:none}.overview{display:flex;flex-direction:column;gap:12px}.ov-body{width:100%}.card{padding:16px}.stat{padding:9px}.wrap{padding-top:22px}.hr{margin:22px 0}}
+.video{display:block;padding:13px 16px;border-radius:14px;background:var(--accent-soft);color:var(--text);text-decoration:none;margin-top:12px;font-weight:500}
+.video small{display:block;letter-spacing:.12em;color:var(--accent);font-size:10px;margin-bottom:3px}
+.video:hover{background:var(--accent-deep)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="eyebrow">Espanha • Janeiro a março de 2027</div>
+    <h1>Espanhol para o <em>dia a dia</em></h1>
+    <p class="lead">
+      12 semanas até abril.
+      <b>20 minutos por sessão, de segunda a sexta.</b>
+    </p>
+  </header>
+
+  <hr class="hr">
+
+  <!-- OVERVIEW -->
+  <section class="card overview" aria-label="Progresso da semana">
+    <div class="ring">
+      <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+        <circle class="track" cx="52" cy="52" r="45" fill="none" stroke-width="8"></circle>
+        <circle id="ringBar" class="bar" cx="52" cy="52" r="45" fill="none" stroke-width="8"
+                stroke-dasharray="282.74" stroke-dashoffset="282.74"></circle>
+      </svg>
+      <div class="label">
+        <div class="num" id="ringNum">0</div>
+        <div class="den">de 5</div>
       </div>
+    </div>
 
-      <div class="video-title">
-        ${aula.titulo}
+    <div class="ov-body">
+      <div class="ov-title">
+        <h2>Progresso</h2>
+        <button class="ghost" id="reset">Recomeçar semana</button>
       </div>
-
-      <div class="video-description">
-        Português brasileiro → Espanhol
-        <br>
-        Assista por até 5 minutos e repita as frases
-        em voz alta. Use o restante da semana para revisar.
-      </div>
-
-      <a
-        class="video-button"
-        href="https://www.youtube.com/watch?v=${aula.id}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        ▶ Assistir no YouTube ↗
-      </a>
-    `;
-
-    passos.before(card);
-  }
-
-  const detalhe = document.getElementById("detail");
-
-  const observer = new MutationObserver(atualizarAula);
-
-  observer.observe(detalhe, {
-    childList: true
-  });
-
-  atualizarAula();
-
-  // Remove os recursos antigos.
-
-  document.querySelectorAll("details").forEach(item => {
-    const resumo = item.querySelector("summary");
-
-    if (
-      resumo &&
-      resumo.textContent.includes("Recursos gratuitos")
-    ) {
-      item.innerHTML = `
-        <summary>Biblioteca de aulas · 12 semanas</summary>
-
-        <div class="video-library">
-          ${aulas.map((aula, i) => `
-            <a
-              href="https://www.youtube.com/watch?v=${aula.id}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ${String(i + 1).padStart(2, "0")}
-              · ${aula.titulo} ↗
-            </a>
-          `).join("")}
+      <p class="ov-msg" id="ovMsg">Nenhuma sessão marcada ainda. Comece pelo dia de hoje.</p>
+      <div class="ov-stats">
+        <div class="stat">
+          <div class="k">Sessões</div>
+          <div class="v" id="stSessions">0<small>/5</small></div>
         </div>
-      `;
-    }
-  });
-})();
-</script>
+        <div class="stat">
+          <div class="k">Tempo</div>
+          <div class="v" id="stTime">0<small>min</small></div>
+        </div>
+        <div class="stat">
+          <div class="k">Total</div>
+          <div class="v" id="stWeek">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK RAIL -->
+  <div class="rail-head">
+    <select id="week" aria-label="Escolher semana"></select>
+    <div class="hint">Use ← → para navegar</div>
+  </div>
+  <nav class="days" id="days" aria-label="Dias da semana"></nav>
+
+  <!-- DETAIL -->
+  <section class="card detail" id="detail" aria-live="polite"></section>
+
+  <hr class="hr">
+
+<section class="card"><div class="eyebrow">Seu percurso</div><h2 id="total"></h2><progress id="progress" max="60"></progress>
+<details><summary>Biblioteca de vídeos · 12 semanas</summary><p>Português brasileiro → Espanhol. Os vídeos abrem no YouTube, que pode exibir anúncios.</p><div id="videos"></div></details>
+<details><summary>Conversação opcional com nativos</summary>
+<p>Semanas 9 a 12 · Se já consegue sustentar três trocas, use o <a href="https://www.hellotalk.com/en/partners">HelloTalk</a> ou o <a href="https://www.conversationexchange.com/?lg=es">Conversation Exchange</a>. Procure alguém da Espanha que estude português. Comece por texto e depois passe ao áudio.</p>
+<p lang="es">¡Hola! Soy de Brasil. ¿Te apetece practicar cinco minutos en español y cinco en portugués?</p>
+</details>
+<details><summary>Como usar e guardar seu progresso</summary><p>Comece em 4 de janeiro ou escolha uma semana. O painel volta ao último dia selecionado. As setas mudam o dia. Sábado e domingo são livres. Se perder uma sessão, continue de onde parou.</p><p>O tempo é estimado pelas sessões concluídas. Use o mesmo arquivo no mesmo navegador. O progresso fica só neste dispositivo. A voz depende do navegador. Os links externos precisam de internet.</p></details>
+<p id="warning" role="status"></p></section></main>
+<script>
+const videos=[["Cumprimentos e apresentações", "HoDB0iAjc4c"], ["Como pedir café na Espanha", "1SEUMaeMJTA"], ["Compras no supermercado", "xGXoHiEJOVA"], ["Cortes de carne na Espanha", "dGP-dvQq7Ac"], ["Como pegar um táxi", "43qCSiNaAb8"], ["Como pedir informações", "xdncjDvgcao"], ["Como fazer pedidos no restaurante", "GKykw4Yw9Cs"], ["Como conversar na farmácia", "5FnahXz8d9Y"], ["Como alugar um apartamento", "HFThxI734xI"], ["Como abrir uma conta bancária", "B4ntce9gRIo"], ["Conversação do cotidiano", "fp_PExM4uY4"], ["Espanhol de sobrevivência", "7efQGa5gF3A"]]
+function aula(i){
+ const [title,id]=videos[i]
+ return `<a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer"><small>▶ YOUTUBE · SEMANA ${i+1}</small>${title} ↗</a>`
+}
+document.getElementById('videos').innerHTML=videos.map((_,i)=>aula(i)).join('')
+
+const rows=`Primeiros contatos|Paises-y-nacionalidades|uma pessoa que você acabou de conhecer|Apresente-se, diga de onde veio e peça para repetir o nome.|Troque o nome e pergunte de que cidade a pessoa é.
+¡Buenas! ¿Cómo te llamas?|Oi! Como você se chama?|Me llamo Alex. ¿Y tú?|Meu nome é Alex. E o seu?
+¿De dónde eres?|De onde você é?|Soy de Brasil. Acabo de llegar.|Sou do Brasil. Acabei de chegar.
+¿Entiendes lo que digo?|Entende o que estou dizendo?|Más o menos. ¿Puedes repetirlo más despacio?|Mais ou menos. Pode repetir mais devagar?
+Cafeteria e padaria|La-comida|atendente de uma cafeteria|Peça um café com leite e uma torrada para comer no local. Pergunte o preço.|Mude o pedido para dois cafés para viagem.
+¿Qué te pongo?|O que vai querer?|Un café con leche y una tostada con tomate, por favor.|Um café com leite e uma torrada com tomate, por favor.
+¿Para tomar aquí o para llevar?|Para consumir aqui ou para levar?|Para tomar aquí, gracias.|Para consumir aqui, obrigado.
+¿Algo más?|Mais alguma coisa?|Nada más, gracias. ¿Cuánto es?|Só isso, obrigado. Quanto deu?
+Supermercado|Tiendas|funcionário de supermercado|Localize o leite, pegue uma sacola e pague com cartão.|Troque leite por arroz (el arroz) e recuse a sacola.
+¿Te ayudo en algo?|Precisa de ajuda?|Sí, ¿en qué pasillo está la leche?|Sim, em qual corredor fica o leite?
+¿Quieres bolsa?|Quer uma sacola?|Sí, una grande, por favor.|Sim, uma grande, por favor.
+¿En efectivo o con tarjeta?|Em dinheiro ou com cartão?|Con tarjeta. ¿Me das el tique, por favor?|Com cartão. Pode me dar o cupom?
+Açougue e churrasco|numeros-20|açougueiro na Espanha|Peça uma peça de picanha com gordura e meio quilo de carne moída.|Mostre uma foto de outro corte e pergunte “¿Cómo se llama este corte aquí?”.
+¿Qué buscas?|O que você procura?|¿Tenéis picaña? Creo que aquí se llama tapilla.|Vocês têm picanha? Acho que aqui se chama tapilla.
+¿Te la corto en filetes?|Corto em bifes para você?|No, la quiero entera, con la capa de grasa.|Não, quero a peça inteira, com a capa de gordura.
+¿Te pongo algo más?|Vai querer mais alguma coisa?|Sí, medio kilo de carne picada de ternera.|Sim, meio quilo de carne bovina moída.
+Táxi e transporte|Medios-transporte|taxista|Solicite um táxi, informe o destino e diga onde parar.|Troque a estação pelo aeroporto (el aeropuerto) e pergunte “¿Cuánto tardamos?”.
+¿Dónde te recogemos?|Onde buscamos você?|¿Podéis mandarme un taxi a la calle Mayor, número diez?|Podem mandar um táxi para a rua Mayor, número dez?
+¿Adónde vamos?|Para onde vamos?|A la estación de tren, por favor.|À estação de trem, por favor.
+¿Te dejo aquí?|Deixo você aqui?|Sí, junto a la entrada, por favor.|Sim, perto da entrada, por favor.
+Informações na rua|En-mi-barrio-hay|pedestre do bairro|Encontre o metrô, confirme a direção e pergunte a distância.|Procure uma farmácia e confirme se deve virar à esquerda (a la izquierda).
+¿Buscas algo?|Está procurando algo?|Sí, ¿hay una parada de metro por aquí?|Sim, tem uma estação de metrô por aqui?
+Sigue recto y gira a la derecha.|Siga reto e vire à direita.|¿En la primera calle o en la segunda?|Na primeira rua ou na segunda?
+En la segunda, al lado del banco.|Na segunda, ao lado do banco.|¿Está lejos andando?|É longe a pé?
+Restaurante|Las-cosas-que-me-gustan|garçom|Peça mesa, confira o que está incluído e peça a conta.|Peça uma mesa para quatro e água sem gás (agua sin gas).
+¿Tenéis reserva?|Vocês têm reserva?|No. ¿Hay mesa para dos?|Não. Tem mesa para dois?
+¿Vais a tomar el menú del día?|Vão querer o menu do dia?|Sí. ¿Incluye la bebida?|Sim. Inclui a bebida?
+¿Os traigo algo más?|Trago mais alguma coisa para vocês?|La cuenta, por favor. ¿Podemos pagar por separado?|A conta, por favor. Podemos pagar separado?
+Farmácia|El-cuerpo|atendente de farmácia|Explique um sintoma, diga quando começou e peça a orientação por escrito.|Troque o sintoma por dor de cabeça (me duele la cabeza) desde ontem (desde ayer).
+¿Qué te pasa?|O que está sentindo?|Me duele la garganta.|Estou com dor de garganta.
+¿Desde cuándo?|Desde quando?|Desde esta mañana. ¿Necesito receta?|Desde hoje de manhã. Preciso de receita?
+¿Tienes alguna duda?|Tem alguma dúvida?|¿Me lo puede apuntar, por favor?|Pode anotar para mim, por favor?
+Aluguel e visita|Mi-casa|corretor de imóveis|Confirme a disponibilidade, os gastos e o horário da visita.|Pergunte se está mobiliado (¿Está amueblado?) e sugira sexta-feira.
+¿Llamas por el anuncio?|Você está ligando por causa do anúncio?|Sí, ¿sigue disponible el piso?|Sim, o apartamento ainda está disponível?
+¿Qué te gustaría saber?|O que gostaria de saber?|¿Qué gastos están incluidos en el alquiler?|Quais despesas estão incluídas no aluguel?
+¿Cuándo te viene bien verlo?|Quando seria bom visitar?|¿Podría verlo mañana por la tarde?|Poderia visitar amanhã à tarde?
+Banco e documentos|Dias-y-meses|atendente de banco|Marque um horário e confirme quais documentos levar.|Troque terça por quinta (jueves) e peça confirmação por e-mail.
+¿En qué puedo ayudarle?|Como posso ajudar?|Quería abrir una cuenta. ¿Necesito cita previa?|Gostaria de abrir uma conta. Preciso agendar?
+¿Le viene bien el martes a las diez?|Terça às dez fica bom?|Sí. ¿Qué documentos tengo que traer?|Sim. Que documentos tenho que trazer?
+¿Tiene el original?|Tem o original?|Solo tengo una copia. ¿Me sirve?|Só tenho uma cópia. Serve?
+Vizinhos e encomendas|En-mi-barrio-hay|vizinho do prédio|Apresente-se, pergunte sobre o lixo e combine a retirada de uma encomenda.|Pergunte onde fica o elevador (el ascensor) e combine às oito.
+¿Eres nuevo en el edificio?|Você é novo no prédio?|Sí, acabo de mudarme al tercero.|Sim, acabei de me mudar para o terceiro andar.
+¿Necesitas algo?|Precisa de alguma coisa?|¿Dónde se tira la basura?|Onde se joga o lixo?
+Tengo un paquete para ti.|Tenho uma encomenda para você.|¡Gracias! ¿Puedo pasar a recogerlo a las seis?|Obrigado! Posso passar para buscar às seis?
+Um dia na Espanha|Tiendas|morador do bairro, depois atendente e por fim taxista|Ache o mercado, compre picanha e volte de táxi. Inclua uma mudança inesperada.|O mercado fechou. Pergunte onde há outro e peça um táxi até lá.
+El mercado está al fondo de la calle.|O mercado fica no fim da rua.|Perdona, ¿sabes a qué hora cierra?|Com licença, sabe que horas fecha?
+Solo me queda esta pieza.|Só me resta esta peça.|¿Cuánto pesa? ¿A cuánto está el kilo?|Quanto pesa? Quanto custa o quilo?
+La calle está cortada.|A rua está interditada.|¿Me puedes dejar en la esquina de enfrente?|Pode me deixar na esquina em frente?`.split('\n').map(x=>x.split('|')), $=id=>document.getElementById(id), key='es-abril27-v1'
+let pos=0,done={}
+try{let data=JSON.parse(localStorage.getItem(key));if(data){pos=data.pos;done=data.done}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({pos,done}))}catch{$('warning').textContent='O navegador bloqueou o salvamento. Abra o arquivo baixado no navegador.'}}
+const names=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],titles=['Entenda a pergunta','Responda em voz alta','Mantenha a conversa','Mude o pedido','Simulação sem roteiro','Descanso','Descanso']
+function date(i){return new Date(2027,0,4+i).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+for(let i=0;i<12;i++)$('week').add(new Option((i+1)+' · '+rows[i*4][0],i))
+function go(i){window.speechSynthesis?.cancel();pos=Math.max(0,Math.min(83,i));save();render()}
+function play(i,j){if(!window.speechSynthesis)return unavailable()
+let u=new SpeechSynthesisUtterance(rows[i][j]);u.lang='es-ES';u.rate=.86
+let v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='es-ES');if(v)u.voice=v
+u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))unavailable()}
+speechSynthesis.cancel();speechSynthesis.speak(u)}
+function unavailable(){$('voice').textContent='Áudio indisponível. Leia em voz alta ou ouça o vídeo da semana.'}
+function pair(i){let a=rows[i];return '<div class="pair">'+[0,2].map(j=>`<button class="ghost" onclick="play(${i},${j})" aria-label="Ouvir ${a[j]}">▷ Ouvir</button><div class="eyebrow">${j?'Você':'Outra pessoa'}</div><p lang="es">${a[j]}</p>`).join('')+`<details><summary>Ver em português</summary>${a[1]}<br>${a[3]}</details></div>`}
+function render(){
+let w=Math.floor(pos/7),d=pos%7,b=w*4,[topic,url,role,goal,change]=rows[b],n=names.filter((_,i)=>done[w*7+i]).length,t=Object.keys(done).length
+$('week').value=w;$('ringNum').textContent=n;$('ringBar').setAttribute('stroke-dashoffset',282.74*(1-n/5))
+$('stSessions').textContent=n+'/5';$('stTime').textContent=n*20+' min';$('stWeek').textContent=t+'/60'
+$('ovMsg').textContent=date(w*7)+' a '+date(w*7+6)+' · '+(n===5?'Semana concluída!':topic)
+$('total').textContent=t+' de 60 sessões • '+Math.floor(t/3)+' h '+(t%3*20)+' min';$('progress').value=t
+$('days').innerHTML=names.map((x,i)=>`<button class="day ${i===d?'sel':''} ${done[w*7+i]?'done':''} ${i>4?'rest':''}" onclick="go(${w*7+i})" aria-pressed="${i===d}"><span class="d">${x}</span><span class="mark"></span></button>`).join('')
+let intro=`<div class="detail-top"><div><div class="eyebrow">${names[d]} · ${date(pos)} · ${topic}</div><h2>${d===3?'Mude a situação':titles[d]}</h2></div><div class="tag time">${d>4?'Livre':'20 min'}</div></div>`
+let next=pos<81?`<button class="ghost" style="margin-top:14px" onclick="go(${d>=4?(w+1)*7:pos+1})">Próxima sessão →</button>`:''
+if(d>4){$('detail').innerHTML=intro+'<p>Descanse. Não precisa compensar os dias que perdeu.</p>'+next;return}
+let steps=[
+[`Assista a um trecho da aula acima e identifique duas expressões.`,'Ouça a primeira pergunta e repita a resposta em voz alta.','Desvie os olhos e responda de memória.'],
+['Refaça a troca de ontem sem ler.','Escute a segunda troca. Imite o ritmo das duas falas.','Faça as duas trocas em sequência, alternando os papéis.'],
+['Tente lembrar as duas perguntas anteriores.','Ouça a terceira troca. Repita até conseguir responder sem ler.','Junte as três trocas. Grave no celular e ouça uma vez.'],
+['Releia os exemplos e escolha o que vai mudar.',change,'Repita a cena sem ler. Corrija só uma coisa por vez.'],
+['Leia a missão. Pense em como começar sem abrir os exemplos.',w>=8?'Simule a cena sozinho ou com um parceiro. No intercâmbio, pratique cinco minutos em cada idioma.':'Faça os dois papéis ou use o roteiro de prática abaixo com o ChatGPT.',w?'Repita uma situação da semana anterior de memória.':'Refaça a cena pedindo que a pessoa fale mais devagar.']
+][d]
+let ex=(d<3?[b+d+1]:[b+1,b+2,b+3]).map(pair).join('')
+$('detail').innerHTML=intro+`<p>${goal}</p>${aula(w)}<ol class="steps">${steps.map((s,i)=>'<li><b>'+[5,10,5][i]+' min</b> · '+s+'</li>').join('')}</ol>`+(d<3?ex:`<details><summary>Consultar os três diálogos</summary>${ex}</details>`)+`<div id="voice" role="status"></div>
+<details><summary>Praticar com o ChatGPT por texto ou voz</summary><p id="prompt">Use espanhol da Espanha, nível iniciante. Faça o papel de ${role}. Minha missão é esta. ${goal} ${d===3?change:''} Comece com uma fala curta e espere minha resposta. Não mostre a resposta. Se eu travar, dê uma pista em português. No final, destaque um erro e me deixe tentar de novo.</p><button class="ghost" id="copy">Copiar roteiro</button></details>
+<button class="action ${done[pos]?'undo':''}" id="toggle">${done[pos]?'✓ Concluído · desfazer':'Marcar como feito'}</button>`+next
+$('toggle').onclick=()=>{if(done[pos])delete done[pos];else done[pos]=true;save();render()}
+$('copy').onclick=async function(){try{await navigator.clipboard.writeText($('prompt').innerText);this.textContent='Copiado ✓'}catch{window.getSelection().selectAllChildren($('prompt'));this.textContent='Use Ctrl ou ⌘ + C'}}
+document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})
+}
+$('week').onchange=e=>go(7*Number(e.target.value))
+$('reset').onclick=()=>{if(confirm('Apagar apenas as marcações da semana selecionada?')){for(let i=0;i<5;i++)delete done[pos-pos%7+i];save();render()}}
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))go(pos+(e.key==='ArrowRight'?1:-1))}
+render()
+</script></body></html>
